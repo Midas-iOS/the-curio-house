@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Curio House — a considered collection of art, antiques, and objects with a story. Based in California, USA.">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>The Curio House | Art, Antiques & Objects of Distinction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --paper-deep: #e9e1d4;
+      --ink: #28251f;
+      --muted: #716b60;
+      --line: rgba(40,37,31,.18);
+      --gold: #9b7950;
+      --dark: #292820;
+      --white: #fffdf8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    .announcement { background: var(--dark); color: #f7f1e7; text-align: center; padding: 10px 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .announcement a { color: #d9bd96; border-bottom: 1px solid #d9bd96; padding-bottom: 2px; margin-left: 8px; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 25px; letter-spacing: .015em; white-space: nowrap; }
+    .brand small { display: block; font: 9px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .navlinks { display: flex; gap: 30px; align-items: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .navlinks a:hover, .text-link:hover { color: var(--gold); }
+    .nav-cta { border: 1px solid var(--ink); padding: 13px 18px; }
+    .menu { display: none; background: none; border: 0; font: inherit; font-size: 22px; cursor: pointer; }
+    .hero { display: grid; grid-template-columns: .92fr 1.08fr; min-height: 610px; align-items: center; gap: 6%; padding-top: 48px; padding-bottom: 58px; }
+    .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font: 500 clamp(48px, 6vw, 76px)/1.08 var(--serif); letter-spacing: -.035em; margin: 22px 0; max-width: 570px; }
+    .hero-copy p { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 410px; }
+    .actions { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; background: var(--dark); color: var(--white); padding: 16px 22px; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; transition: .2s; border: 1px solid var(--dark); }
+    .button:hover { background: transparent; color: var(--ink); }
+    .text-link { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 6px; }
+    .hero-image { position: relative; min-height: 500px; background: #c8b9a4; overflow: hidden; }
+    .hero-image img { height: 500px; }
+    .image-note { position: absolute; bottom: 18px; left: 18px; background: rgba(244,240,232,.92); padding: 12px 15px; font: 12px var(--serif); }
+    .intro { padding: 86px 0 92px; border-top: 1px solid var(--line); text-align: center; }
+    .intro h2 { font: 500 clamp(30px, 4vw, 45px)/1.2 var(--serif); max-width: 730px; margin: 18px auto; }
+    .intro p { color: var(--muted); font-size: 13px; line-height: 1.9; max-width: 610px; margin: auto; }
+    .collections { padding: 75px 0 95px; background: var(--paper-deep); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    h2 { font: 500 clamp(34px, 4vw, 48px)/1.15 var(--serif); margin: 12px 0 0; }
+    .section-head p { max-width: 330px; color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0; }
+    .collection-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .collection-card { min-width: 0; }
+    .collection-card img { aspect-ratio: 4/5; background: #c9bda9; transition: transform .5s; }
+    .collection-card a { display: block; overflow: hidden; }
+    .collection-card a:hover img { transform: scale(1.035); }
+    .collection-card h3 { font: 22px var(--serif); margin: 17px 0 5px; }
+    .collection-card span { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .vacancy { padding: 72px 0; }
+    .vacancy-panel { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; border: 1px solid var(--line); padding: 34px 40px; background: rgba(255,253,248,.42); }
+    .vacancy h2 { font-size: clamp(30px, 3.5vw, 42px); }
+    .vacancy p { color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 620px; margin: 13px 0 0; }
+    .vacancy .button { white-space: nowrap; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: 78px 0 100px; border-top: 1px solid var(--line); }
+    .about img { height: 420px; }
+    .about-copy p { color: var(--muted); font-size: 13px; line-height: 2; max-width: 470px; margin: 20px 0 28px; }
+    .contact { background: var(--dark); color: var(--paper); padding: 82px 0; text-align: center; }
+    .contact .eyebrow { color: #c8a77c; }
+    .contact h2 { max-width: 650px; margin: 15px auto; }
+    .contact p { color: #c8c1b4; font-size: 13px; line-height: 1.8; max-width: 480px; margin: 16px auto 28px; }
+    .contact .button { background: var(--paper); color: var(--dark); border-color: var(--paper); }
+    .contact .button:hover { background: transparent; color: var(--paper); }
+    footer { padding: 27px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .footer-links { display: flex; gap: 20px; }
+    .job-details { display: none; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .job-details.open { display: block; }
+    .job-details h3 { font: 22px var(--serif); margin-bottom: 12px; }
+    .job-details ul { color: var(--muted); font-size: 12px; line-height: 1.9; padding-left: 18px; }
+    .job-toggle { cursor: pointer; }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      .nav { min-height: 72px; }
+      .menu { display: block; }
+      .navlinks { display: none; position: absolute; top: 112px; left: 0; right: 0; z-index: 5; background: var(--paper); padding: 22px 24px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.show { display: flex; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 48px; }
+      .hero-image, .hero-image img { min-height: 0; height: 390px; }
+      .collection-grid { grid-template-columns: repeat(2,1fr); row-gap: 28px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 15px; }
+      .vacancy-panel { grid-template-columns: 1fr; padding: 27px 24px; }
+      .vacancy .button { justify-self: start; }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+      .about img { height: 340px; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 21px; }
+      .hero-image, .hero-image img { height: 310px; }
+      .collection-grid { gap: 12px; }
+      .collection-card h3 { font-size: 19px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace the email address and WhatsApp number in the CONTACT SETTINGS section below. -->
+  <div class="announcement">A considered collection of art &amp; antiques <a href="#collections">Explore the house</a></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">The Curio House<small>Art · Antiques · Objects</small></a>
+      <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#collections">Collections</a>
+        <a href="#about">Our approach</a>
+        <a href="#careers">Careers</a>
+        <a class="nav-cta" href="#contact">Enquiries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">California · Art &amp; Antiques</div>
+        <h1>Objects with a story. Pieces with a presence.</h1>
+        <p>The Curio House brings together art, antiques and distinctive objects chosen for their character, craftsmanship and enduring appeal.</p>
+        <div class="actions">
+          <a class="button" href="#collections">Discover the collection</a>
+          <a class="text-link" href="#about">A little about us</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1400&q=85" alt="Artwork displayed in a gallery">
+        <div class="image-note">A thoughtful eye for the exceptional.</div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap">
+        <div class="eyebrow">The Curio House</div>
+        <h2>For those who find beauty in history, detail and the unexpected.</h2>
+        <p>From expressive works of art to enduring antique furnishings and collectible objects, our focus is on pieces that invite a closer look and earn a place in a considered home.</p>
+      </div>
+    </section>
+
+    <section class="collections" id="collections">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Browse our world</div><h2>Explore the collections</h2></div>
+          <p>Discover a varied selection of art and objects. Availability and details can be requested directly from our team.</p>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-card">
+            <a href="#contact" aria-label="Enquire about paintings"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=85" alt="Colourful fine art painting"></a>
+            <h3>Paintings</h3><span>Works on canvas &amp; beyond</span>
+          </article>
+          <article class="collection-card">
+            <a href="#contact" aria-label="Enquire about sculptures"><img src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?auto=format&fit=crop&w=800&q=85" alt="Sculptural artwork in a gallery"></a>
+            <h3>Sculptures</h3><span>Form, material &amp; expression</span>
+          </article>
+          <article class="collection-card">
+            <a href="#contact" aria-label="Enquire about antique furniture"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=85" alt="Tastefully furnished interior"></a>
+            <h3>Antique Furniture</h3><span>Character in every detail</span>
+          </article>
+          <article class="collection-card">
+            <a href="#contact" aria-label="Enquire about collectibles"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=85" alt="Decorative collectible objects"></a>
+            <h3>Collectibles</h3><span>Uncommon finds &amp; curiosities</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="vacancy" id="careers">
+      <div class="wrap">
+        <div class="vacancy-panel">
+          <div>
+            <div class="eyebrow">A place to contribute · Remote opportunity</div>
+            <h2>We're looking for a Personal Assistant.</h2>
+            <p>Join The Curio House in a remote support role. We're seeking a personable, organised and customer-focused individual to join our team.</p>
+            <div class="job-details" id="jobDetails">
+              <h3>Personal Assistant — Remote</h3>
+              <p><strong>Role overview:</strong> Handle customer enquiries, complaints and orders, while providing occasional administrative and organisational support to the business.</p>
+              <ul>
+                <li>Respond to customer enquiries via email and WhatsApp.</li>
+                <li>Manage correspondence, calendars and follow-ups.</li>
+                <li>Provide helpful and timely assistance to customers.</li>
+                <li>Handle customer complaints and resolve issues professionally.</li>
+                <li>Recieve and process customer orders when required.</li>
+                <li>Support scheduling, research and general administrative tasks.</li>
+                <li>Communicate professionally and handle information with discretion.</li>
+              </ul>
+              <p><strong>What we're looking for:</strong> Excellent written communication, organisation, reliability, good customer service and interpersonal skills, ability to communicate professionally and handle customer concerns patiently, ability to manage time effectively, attention to detail and confidence using everyday digital tools.</p>
+              <p><strong>Work arrangement:</strong></p>
+              <ul>
+                <li>Remote.</li>
+                <li>4 hours daily, 5 days a week.</li>
+                <li>Flexible working schedule.</li>
+                <li>Candidates may choose to work in the mornings or evenings.</li>
+              </ul>
+              <p><strong>Compensation:</strong> $30 per hour, plus additional benefits.</p>
+              <p><strong>Important:</strong> This is a fully remote, text-based position that requires no telephone communication. No prior work experience is necessary, as training will be provided.</p>
+              <p><strong>Interested?</strong></p>
+              <p>Click the <b>Apply</b> button below to submit your CV, accompanied by a brief introduction and an indication of how you heard about this opportunity.</p>
+              <a class="text-link apply-link" href="mailto:thecuriohouse@outlook.com?subject=Personal%20Assistant%20Application%20%E2%80%94%20The%20Curio%20House">Apply by email</a>
+              <a class="text-link apply-link" style='margin-left: 15px;' href="https://wa.me/8402075358?text=Hello%20The%20Curio%20House%2C%20I%20am%20interested%20in%20applying%20for%20the%20Remote%20Personal%20Assistant%20position.">Apply via WhatsApp</a>         
+            </div>
+          </div>
+          <button class="button job-toggle" type="button" aria-expanded="false" aria-controls="jobDetails">View vacancy <span aria-hidden="true">&nbsp;↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about">
+      <div>
+        <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1100&q=85" alt="Art displayed in a calm gallery setting">
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">A considered point of view</div>
+        <h2>Collected with curiosity. Shared with care.</h2>
+        <p>The Curio House is being built around a simple appreciation for objects that hold meaning. We believe a well-chosen piece can bring depth, warmth and individuality to a space.</p>
+        <p>Our catalogue is an invitation to explore. If something catches your eye, we welcome a conversation about its details and availability.</p>
+        <a class="text-link" href="#contact">Start a conversation</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Enquiries &amp; conversations</div>
+        <h2>Found something that speaks to you?</h2>
+        <p>For availability, further details or general enquiries, get in touch. We'd be pleased to hear from you.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="button whatsapp-link" href="https://wa.me/message/8402075358" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="button email-link" href="mailto:thecuriohouse@outlook.com">Send us an email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> The Curio House. All rights reserved.</span>
+      <div class="footer-links"><a href="#collections">Collections</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
+      <span>California, USA</span>
+    </div>
+  </footer>
+
+  <script>
+    // CONTACT SETTINGS — replace these before publishing.
+    const BUSINESS_EMAIL = "thecuriohouse@outlook.com";
+    const WHATSAPP_NUMBER = "18402075358"; // International format, digits only, e.g. 14155550123.
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuButton = document.querySelector(".menu");
+    const nav = document.querySelector(".navlinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("show");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+
+    const vacancyButton = document.querySelector(".job-toggle");
+    const jobDetails = document.getElementById("jobDetails");
+    vacancyButton.addEventListener("click", () => {
+      const open = jobDetails.classList.toggle("open");
+      vacancyButton.setAttribute("aria-expanded", String(open));
+      vacancyButton.innerHTML = open ? "Close details&nbsp; ×" : "View vacancy&nbsp; ↗";
+    });
+
+    if (BUSINESS_EMAIL !== "thecuriohouse@outlook.com") {
+      document.querySelectorAll(".email-link, .apply-link").forEach(link => {
+        link.href = link.href.replace("thecuriohouse@outlook.com", BUSINESS_EMAIL);
+      });
+    }
+    if (WHATSAPP_NUMBER !== "8402075358") {
+      const message = encodeURIComponent("Hello The Curio House, I'd like to make an enquiry.");
+      document.querySelector(".whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+    } else {
+      document.querySelector(".whatsapp-link").addEventListener("click", event => {
+        event.preventDefault();
+        alert("Please add your WhatsApp number in the CONTACT SETTINGS section of index.html before publishing.");
+      });
+    }
+  </script>
+</body>
+</html>
