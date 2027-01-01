@@ -239,7 +239,7 @@
         <h2>Found something that speaks to you?</h2>
         <p>For availability, further details or general enquiries, get in touch. We'd be pleased to hear from you.</p>
         <div class="actions" style="justify-content:center">
-          <a class="button whatsapp-link" href="https://wa.me/message/18402075358" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="button whatsapp-link" href="https://wa.me/message/8402075358" target="_blank" rel="noopener">Enquire on WhatsApp</a>
           <a class="button email-link" href="mailto:info@thecuriohouse.us">Send us an email</a>
         </div>
       </div>
@@ -287,9 +287,9 @@
         link.href = link.href.replace("info@thecuriohouse.us", BUSINESS_EMAIL);
       });
     }
-    if (WHATSAPP_NUMBER !== "18402075358") {
+    if (WHATSAPP_NUMBER !== "8402075358") {
       const message = encodeURIComponent("Hello The Curio House, I'd like to make an enquiry.");
-      document.querySelector(".whatsapp-link").href = `https://wa.me/${18402075358}?text=${message}`;
+      document.querySelector(".whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
     } else {
       document.querySelector(".whatsapp-link").addEventListener("click", event => {
         event.preventDefault();
